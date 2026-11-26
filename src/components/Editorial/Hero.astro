@@ -1,0 +1,13 @@
+---
+const { eyebrow, title, description, image, href, backLabel, poster = false } = Astro.props;
+---
+<header class:list={['editorial-hero grid grid-cols-[1fr_1fr] bg-primary-600 text-white min-h-[560px] [&_h1]:text-inherit [&_h1]:text-[clamp(2.2rem,_3.5vw,_4.5rem)] [&_h1]:leading-[1.06] [&_h1]:tracking-[-.045em] [&_h1]:text-balance min-[1600px]:min-h-[640px] max-[1024px]:min-h-0 max-[768px]:grid-cols-1', { 'editorial-hero--poster [&_.editorial-cover]:flex [&_.editorial-cover]:items-center [&_.editorial-cover]:justify-center [&_.editorial-cover]:p-8 [&_.editorial-cover]:bg-[#e9edf2] [&_.editorial-cover_img]:static [&_.editorial-cover_img]:h-auto [&_.editorial-cover_img]:max-h-[650px] [&_.editorial-cover_img]:object-contain [&_.editorial-cover_img]:shadow-[0_16px_40px_#0f1f4220] max-[768px]:[&_.editorial-cover]:min-h-0 max-[768px]:[&_.editorial-cover]:aspect-auto max-[768px]:[&_.editorial-cover]:p-5 max-[768px]:[&_.editorial-cover_img]:max-h-[440px]': poster }]}>
+  <div class="editorial-hero-copy p-[clamp(32px,_5vw,_88px)] self-center min-w-0 max-[1024px]:py-9 max-[1024px]:px-6 max-[768px]:p-[24px_20px_36px]">
+    <a class="editorial-back inline-block text-[.875rem] py-3 mb-6 underline underline-offset-[5px] max-[768px]:mb-3" href={href}>{backLabel}</a>
+    <p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">{eyebrow}</p>
+    <h1>{title}</h1>
+    {description && <p class="editorial-lead text-[clamp(1rem,_1.3vw,_1.2rem)] leading-[1.65] mt-6 max-w-[58ch] text-[#e1e7f0]">{description}</p>}
+    <slot />
+  </div>
+  {image && <figure class="editorial-cover m-0 min-w-0 bg-[#e9edf2] relative [&_img]:w-full [&_img]:h-full [&_img]:absolute [&_img]:inset-0 [&_img]:object-cover max-[768px]:min-h-[280px] max-[768px]:aspect-[4/3]"><img src={image.url} alt={image.alt} loading="eager" fetchpriority="high" /></figure>}
+</header>

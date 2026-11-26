@@ -1,0 +1,70 @@
+---
+import { mentoringGoals } from '../../lib/mentorship';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const year = new Date().getFullYear();
+---
+<form class="protected-form mentorship-form form-grid grid gap-[18px] [&_label]:text-[.9rem] [&_label]:font-medium [&_label]:leading-[1.5] [&_label]:min-w-0 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:block [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:w-full [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:mt-1.5 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:border [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:border-[#9aa7b8] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:bg-white [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:rounded-[4px] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:p-3 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:text-[1rem] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:text-primary-600 [&_input[type=checkbox]]:accent-[#0f1f42] [&_input[type=checkbox]]:w-[18px] [&_input[type=checkbox]]:h-[18px] [&_input[type=checkbox]]:shrink-0 [&_input[type=radio]]:accent-[#0f1f42] [&_input[type=radio]]:w-[18px] [&_input[type=radio]]:h-[18px] [&_input[type=radio]]:shrink-0 [&_:is(button,input,select,textarea):focus-visible]:outline [&_:is(button,input,select,textarea):focus-visible]:outline-[3px] [&_:is(button,input,select,textarea):focus-visible]:outline-[#5982d8] [&_:is(button,input,select,textarea):focus-visible]:outline-offset-[3px] [&_.registration-status]:text-[.95rem] [&_.registration-status]:leading-[1.5] [&_button:disabled]:opacity-[.55] [&_button:disabled]:cursor-not-allowed [&_>_p:first-child]:text-[#526074] [&_>_p:first-child]:text-[.95rem]" data-action="mentorship_request" data-endpoint="/api/mentorship" data-submit-label="Solicitar mentoría">
+  <div class="form-progress flex gap-2 mb-2 [&_span]:flex-1 [&_span]:border-t-[3px] [&_span]:border-t-[#dce2ea] [&_span]:pt-2.5 [&_span]:text-[#526074] [&_span]:text-[.85rem] [&_span[aria-current=step]]:border-primary-600 [&_span[aria-current=step]]:text-primary-600 [&_span[aria-current=step]]:font-bold" aria-label="Progreso de la solicitud"><span aria-current="step">1. Sobre ti</span><span>2. Tu iglesia</span><span>3. Tu camino</span></div>
+  <p>Los campos con * son obligatorios. Tus respuestas nos ayudan a conocerte y orientar el acompañamiento.</p>
+  <fieldset class="form-step grid gap-[18px] min-w-0 [&[hidden]]:hidden [&_legend]:font-bold [&_legend]:text-[1.2rem] [&_legend]:mb-5 [&_legend]:scroll-mt-[140px]"><legend tabindex="-1">Comencemos por conocerte</legend>
+    <label>Nombre completo *<input name="name" autocomplete="name" required minlength="2" maxlength="120" /></label>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="254" /></label><label>WhatsApp *<input type="tel" name="phone" autocomplete="tel" placeholder="+524431234567" pattern="[+][1-9][0-9 \(\)\-]{7,22}" required maxlength="24" /><span class="text-sm text-gray-600">Incluye + y código de país.</span></label></div>
+    <label>Fecha de nacimiento *<input type="date" name="birthDate" autocomplete="bday" min="1900-01-01" max={new Date().toISOString().slice(0,10)} required /></label>
+  </fieldset>
+  <fieldset class="form-step grid gap-[18px] min-w-0 [&[hidden]]:hidden [&_legend]:font-bold [&_legend]:text-[1.2rem] [&_legend]:mb-5 [&_legend]:scroll-mt-[140px]" hidden><legend tabindex="-1">La comunidad que acompañas</legend>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Nombre de tu iglesia<input name="church" maxlength="160" /></label><label>Año de fundación<input type="number" name="foundationYear" min="1800" max={year} /></label></div>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Calle y número<input name="street" maxlength="160" /></label><label>Colonia<input name="neighborhood" maxlength="160" /></label></div>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Ciudad<input name="city" maxlength="160" /></label><label>Estado<input name="state" maxlength="160" /></label></div>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Código postal<input name="postal" maxlength="20" /></label><label>País<input name="country" maxlength="160" /></label></div>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1"><label>Pastor o líder desde el año<input type="number" name="leadershipYear" min="1900" max={year} /></label><label>Asistencia promedio<input type="number" name="attendance" min="0" max="10000000" /></label></div>
+    <label>Número de campus o ubicaciones<input type="number" name="campuses" min="0" max="100000" /></label>
+  </fieldset>
+  <fieldset class="form-step grid gap-[18px] min-w-0 [&[hidden]]:hidden [&_legend]:font-bold [&_legend]:text-[1.2rem] [&_legend]:mb-5 [&_legend]:scroll-mt-[140px]" hidden><legend tabindex="-1">¿En qué te gustaría crecer?</legend>
+    <p class="text-sm text-gray-600">Valora cada área del 1 (necesita atención) al 5 (muy saludable). Puedes dejarla sin responder.</p>
+    <div class="form-row grid grid-cols-2 gap-[18px] max-[768px]:grid-cols-1">{[['teamHealth','Salud de tu equipo'],['finances','Finanzas de tu iglesia']].map(([name,label])=><label>{label}<select name={name}><option value="">Selecciona una opción</option>{[1,2,3,4,5].map(n=><option value={n}>{n}</option>)}</select></label>)}</div>
+    <fieldset><legend class="text-base mb-3">Objetivos de la mentoría</legend><div class="form-goals grid grid-cols-[1fr_1fr] gap-3 [&_label]:flex [&_label]:gap-2.5 [&_label]:p-3 [&_label]:bg-white [&_label]:border [&_label]:border-[#dce2ea] [&_label]:rounded-[4px] [&_label]:items-start max-[768px]:grid-cols-1">{mentoringGoals.map(goal=><label><input type="checkbox" name="goals" value={goal} />{goal}</label>)}</div></fieldset>
+    <label>Otro objetivo<textarea name="otherGoal" rows="3" maxlength="1000"></textarea></label>
+    <label>Modalidad preferida<select name="modality"><option value="">Selecciona una opción</option><option>Presencial</option><option>Virtual</option></select></label>
+  </fieldset>
+  <label class="hidden" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="form-final [&[hidden]]:hidden form-grid grid gap-[18px] [&_label]:text-[.9rem] [&_label]:font-medium [&_label]:leading-[1.5] [&_label]:min-w-0 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:block [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:w-full [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:mt-1.5 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:border [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:border-[#9aa7b8] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:bg-white [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:rounded-[4px] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:p-3 [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:text-[1rem] [&_:is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)]:text-primary-600 [&_input[type=checkbox]]:accent-[#0f1f42] [&_input[type=checkbox]]:w-[18px] [&_input[type=checkbox]]:h-[18px] [&_input[type=checkbox]]:shrink-0 [&_input[type=radio]]:accent-[#0f1f42] [&_input[type=radio]]:w-[18px] [&_input[type=radio]]:h-[18px] [&_input[type=radio]]:shrink-0 [&_:is(button,input,select,textarea):focus-visible]:outline [&_:is(button,input,select,textarea):focus-visible]:outline-[3px] [&_:is(button,input,select,textarea):focus-visible]:outline-[#5982d8] [&_:is(button,input,select,textarea):focus-visible]:outline-offset-[3px] [&_.registration-status]:text-[.95rem] [&_.registration-status]:leading-[1.5] [&_button:disabled]:opacity-[.55] [&_button:disabled]:cursor-not-allowed [&_>_p:first-child]:text-[#526074] [&_>_p:first-child]:text-[.95rem]" hidden>
+    <label class="flex gap-3 items-start"><input type="checkbox" name="consent" required />Autorizo a AVA a utilizar mis datos para evaluar esta solicitud de mentoría y contactarme sobre el acompañamiento. *</label>
+    {siteKey && <div class="registration-turnstile" data-sitekey={siteKey}></div>}
+    <noscript>Activa JavaScript para completar esta solicitud.</noscript>
+  </div>
+  <p class="registration-status" role="status" tabindex="-1">{!siteKey && 'El envío no está disponible temporalmente. Intenta nuevamente más tarde.'}</p>
+  <div class="form-controls [&_[hidden]]:hidden flex justify-between gap-3"><button class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--outline bg-transparent text-inherit border-current [&:hover]:bg-[#e9edf2] [&:hover]:text-primary-600" type="button" data-prev hidden>Anterior</button><button class="editorial-button inline-flex justify-center items-center min-h-[48px] border border-primary-600 rounded-[4px] py-3 px-6 font-semibold bg-primary-600 text-white no-underline transition-[background] duration-200 [&:hover]:bg-[#243d69]" type="button" data-next>Continuar</button><button class="editorial-button inline-flex justify-center items-center min-h-[48px] border border-primary-600 rounded-[4px] py-3 px-6 font-semibold bg-primary-600 text-white no-underline transition-[background] duration-200 [&:hover]:bg-[#243d69]" type="submit" disabled hidden>Solicitar mentoría</button></div>
+</form>
+<script>
+  import '../../scripts/protectedForm';
+  function initSteps() {
+    document.querySelectorAll<HTMLFormElement>('.mentorship-form').forEach(form => {
+      if (form.dataset.stepsBound) return;
+      form.dataset.stepsBound = 'true';
+      const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.form-step'));
+      const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+      const prev = form.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+      const final = form.querySelector<HTMLElement>('.form-final')!;
+      let current = 0;
+      function show(index: number, focus = true) {
+        current = index;
+        steps.forEach((step,i) => { step.hidden = i !== index; });
+        form.querySelectorAll('.form-progress span').forEach((span,i) => { if (i === index) span.setAttribute('aria-current','step'); else span.removeAttribute('aria-current'); });
+        prev.hidden = index === 0; next.hidden = index === steps.length-1; submit.hidden = !next.hidden; final.hidden = !next.hidden;
+        if (focus) steps[index].querySelector<HTMLElement>('legend')?.focus();
+      }
+      next.addEventListener('click', () => {
+        const fields = Array.from(steps[current].querySelectorAll<HTMLInputElement>('input,select,textarea'));
+        const invalid = fields.find(field => !field.checkValidity());
+        if (invalid) { invalid.reportValidity(); return; }
+        show(current+1);
+      });
+      prev.addEventListener('click', () => show(current-1));
+      form.addEventListener('keydown', event => { if (event.key === 'Enter' && current < steps.length-1 && event.target instanceof HTMLInputElement) { event.preventDefault(); next.click(); } });
+      form.addEventListener('invalid', event => { const index = steps.findIndex(step => step.contains(event.target as Node)); if (index >= 0 && index !== current) show(index,false); },true);
+      form.addEventListener('submission-success', () => show(0,false));
+    });
+  }
+  initSteps(); document.addEventListener('astro:page-load', initSteps);
+</script>

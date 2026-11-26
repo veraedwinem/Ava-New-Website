@@ -1,154 +1,33 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostLayout from "../../layouts/PostLayout.astro";
-import Button from "../../components/UI/Button.astro";
-import { getCollection } from "astro:content";
-import { formatDate } from "../../utils/dateUtils";
-import { FaWhatsapp } from "react-icons/fa";
-
-// Generate static paths for all events
-export async function getStaticPaths() {
-  try {
-    const eventEntries = await getCollection("events", ({ data }) => {
-      return import.meta.env.PROD ? !data.draft : true;
-    });
-
-    return eventEntries.map((entry) => ({
-      params: { slug: entry.slug },
-      props: { entry },
-    }));
-  } catch (error) {
-    // If the collection doesn't exist yet, return an empty array
-    return [];
-  }
-}
-
-// Get the event data
-const { entry } = Astro.props;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Editorial/Hero.astro';
+import RegistrationForm from '../../components/Events/RegistrationForm.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../utils/dateUtils';
+import { registrationOpen } from '../../lib/events';
+const entry = (await getCollection('events')).find(event => event.slug === Astro.params.slug && !event.data.draft);
+if (!entry) return new Response('Evento no encontrado', { status: 404 });
 const { Content } = await entry.render();
-
-// Format the dates for display
-const formattedDate = formatDate(entry.data.date);
-const formattedEndDate = entry.data.endDate
-  ? formatDate(entry.data.endDate)
-  : null;
-
-// Determine if event is in the future
-const isFutureEvent = new Date(entry.data.date) > new Date();
+const upcoming = registrationOpen(entry.data);
+const canRegister = upcoming && entry.data.registrationRequired;
+const contact = 'https://api.whatsapp.com/message/3KXK5UW2PPXVF1?autoload=1&app_absent=0';
 ---
-
-<BaseLayout
-  title={`${entry.data.title} - Eventos - Alianza Vida Abundante`}
-  description={entry.data.summary}
-  image={{ url: entry.data.image, alt: entry.data.title }}
-  type="article"
->
-  <PostLayout
-    title={entry.data.title}
-    description={entry.data.summary}
-    image={{ url: entry.data.image, alt: entry.data.title }}
-    date={entry.data.date}
-    tags={entry.data.tags}
-    type="event"
-  >
-    <!-- Event Details -->
-    <div class="bg-gray-50 rounded-lg p-6 mb-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 class="text-lg font-bold mb-2">Fecha y Hora</h3>
-          <div class="flex items-start mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 mt-0.5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <div class="flex flex-col justify-start !m-0">
-              {
-                formattedEndDate && formattedEndDate !== formattedDate ? (
-                  <p class="!m-0">
-                    {formattedDate} - {formattedEndDate}
-                  </p>
-                ) : (
-                  <p class="!m-0">{formattedDate}</p>
-                )
-              }
-              {entry.data.time && <p class="!m-0">{entry.data.time}</p>}
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-bold mb-2">Lugar</h3>
-          <div class="flex items-start">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5 mr-2 mt-0.5 text-primary-600"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-              ></path>
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <p class="!m-0">{entry.data.location}</p>
-          </div>
-        </div>
+<BaseLayout title={`${entry.data.title} - Eventos - Alianza Vida Abundante`} description={entry.data.summary} image={{url:entry.data.image,alt:entry.data.title}} type="article">
+  <div class="editorial-page bg-white text-primary-600 [&_:is(a,summary,button):focus-visible]:outline [&_:is(a,summary,button):focus-visible]:outline-[3px] [&_:is(a,summary,button):focus-visible]:outline-[#5982d8] [&_:is(a,summary,button):focus-visible]:outline-offset-[3px] motion-reduce:[&_*]:scroll-auto motion-reduce:[&_*]:transition-none motion-reduce:scroll-auto motion-reduce:transition-none [&_section[id]]:scroll-mt-[140px]">
+    <Hero eyebrow={upcoming ? 'Encuentros AVA · Próximo evento' : 'Encuentros AVA · Archivo'} title={entry.data.title} description={entry.data.summary} image={{url:entry.data.image,alt:entry.data.title}} href="/events" backLabel="Todos los eventos" poster>
+      <div class="editorial-actions flex flex-wrap gap-3 mt-7"><a href={canRegister ? '#registro' : '#contenido'} class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--light bg-white border-white text-primary-600 [&:hover]:bg-[#e1e7f0]">{canRegister ? 'Quiero asistir' : 'Explorar el encuentro'}</a></div>
+    </Hero>
+    <div class="editorial-shell w-[min(1440px,_calc(100%_-_64px))] mx-auto max-[1024px]:w-[calc(100%_-_40px)] max-[768px]:w-[calc(100%_-_32px)]">
+      <dl class="editorial-facts grid grid-cols-3 py-[30px] gap-6 border-b border-b-[#dce2ea] [&_dt]:text-[.8rem] [&_dt]:uppercase [&_dt]:tracking-[.1em] [&_dt]:text-[#526074] [&_dt]:mb-2 [&_dd]:text-[1.1rem] [&_dd]:font-semibold max-[768px]:grid-cols-[1fr_1fr] max-[768px]:gap-6 max-[768px]:[&_>_:last-child]:col-span-full"><div><dt>Fecha</dt><dd>{formatDate(entry.data.date)}{entry.data.endDate && <> al {formatDate(entry.data.endDate)}</>}</dd></div><div><dt>Horario</dt><dd>{entry.data.time || 'Consulta con el equipo AVA'}</dd></div><div><dt>Nos encontramos en</dt><dd>{entry.data.location}</dd></div></dl>
+      <div class="editorial-body grid grid-cols-[minmax(0,_1fr)_minmax(340px,_440px)] gap-[clamp(32px,_6vw,_96px)] py-16 items-start max-[1024px]:grid-cols-[minmax(0,1fr)_minmax(300px,.8fr)] max-[1024px]:gap-7 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:py-9">
+        <article id="contenido" class="editorial-prose text-[1.075rem] leading-[1.8] text-[#374151] [overflow-wrap:anywhere] min-w-0 [&_:is(h1,h2,h3,h4)]:scroll-mt-[150px] [&_:is(h1,h2,h3,h4)]:text-primary-600 [&_:is(h1,h2,h3,h4)]:text-balance [&_:is(h1,h2,h3,h4)]:leading-[1.2] [&_:is(h1,h2,h3,h4)]:mt-[1.8em] [&_:is(h1,h2,h3,h4)]:mb-[.7em] [&_>_:first-child]:mt-0 [&_h1]:text-[clamp(1.6rem,_2.2vw,_2.3rem)] [&_h1]:tracking-[-.03em] [&_h2]:text-[clamp(1.6rem,_2.2vw,_2.3rem)] [&_h2]:tracking-[-.03em] [&_h3]:text-[1.4rem] [&_p]:my-[1em] [&_ul]:my-[1em] [&_ol]:my-[1em] [&_ul]:list-disc [&_ul]:pl-[1.3em] [&_ol]:list-decimal [&_ol]:pl-[1.3em] [&_a]:text-primary-600 [&_a]:underline [&_a]:underline-offset-[4px] [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-[4px] [&_iframe]:w-full [&_iframe]:max-w-full [&_iframe]:aspect-[16/9] [&_iframe]:h-auto [&_blockquote]:border-l-[3px] [&_blockquote]:border-l-primary-600 [&_blockquote]:bg-[#f0f4f8] [&_blockquote]:py-4 [&_blockquote]:px-7 [&_blockquote]:my-7 [&_blockquote]:text-[1.25rem] [&_table]:block [&_table]:overflow-x-auto [&_table]:max-w-full [&_hr]:my-8 [&_hr]:border-[#dce2ea]"><Content /></article>
+        <aside id="registro" class="editorial-panel p-[clamp(24px,_3vw,_40px)] border border-[#dce2ea] bg-[#f5f7fa] rounded-[8px] scroll-mt-[140px] min-w-0 [&_h2]:text-[1.75rem] [&_h2]:tracking-[-.035em] [&_h2]:mb-3 [&_>_p]:text-[#526074] [&_>_p]:leading-[1.6] [&_>_p]:mb-6 max-[768px]:p-5" aria-label={canRegister ? 'Registro al evento' : 'Información del encuentro'}>
+          <p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">{canRegister ? 'Sé parte del encuentro' : 'Sigamos en comunidad'}</p>
+          <h2>{canRegister ? 'Reserva tu lugar' : upcoming ? 'Te esperamos' : 'Este encuentro ya pasó'}</h2>
+          {canRegister ? entry.data.registrationLink ? <><p>Completa tu registro en la página de este evento.</p><a class="editorial-button inline-flex justify-center items-center min-h-[48px] border border-primary-600 rounded-[4px] py-3 px-6 font-semibold bg-primary-600 text-white no-underline transition-[background] duration-200 [&:hover]:bg-[#243d69]" href={entry.data.registrationLink} target="_blank" rel="noopener noreferrer">Ir al registro</a></> : <RegistrationForm eventSlug={entry.slug} /> : <><p>{upcoming ? 'Para conocer más detalles sobre tu participación, conversa con nuestro equipo.' : 'Puedes consultar el contenido disponible de este evento y descubrir nuestros próximos encuentros.'}</p><a class="editorial-button inline-flex justify-center items-center min-h-[48px] border border-primary-600 rounded-[4px] py-3 px-6 font-semibold bg-primary-600 text-white no-underline transition-[background] duration-200 [&:hover]:bg-[#243d69]" href="/events">Explorar eventos</a></>}
+          <p class="mt-6 text-sm"><a class="underline underline-offset-4" href={contact} target="_blank" rel="noopener noreferrer">¿Tienes preguntas? Escríbenos</a></p>
+        </aside>
       </div>
-
-      {
-        isFutureEvent && entry.data.registrationRequired && (
-          <div class="mt-6 pt-6 border-t border-gray-200">
-            <h3 class="text-lg font-bold mb-3">Registro</h3>
-            <p class="mb-4">Se requiere registro para este evento.</p>
-
-            {entry.data.registrationLink ? (
-              <Button href="https://api.whatsapp.com/message/3KXK5UW2PPXVF1?autoload=1&app_absent=0" target="_blank" variant="primary">
-                Regístrate Ahora
-              </Button>
-            ) : (
-
-              <script type="text/javascript" src="https://form.jotform.com/jsform/252364704633052"></script>
-            )}
-          </div>
-        )
-      }
     </div>
-
-    <!-- Event Content -->
-    <article
-      class="prose prose-lg max-w-none prose-headings:text-gray-900 prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-h4:text-lg prose-p:text-gray-700 prose-li:text-gray-700 prose-strong:text-gray-900 prose-a:text-primary-600 hover:prose-a:text-primary-700"
-    >
-      <Content />
-    </article>
-
-    <!-- Action Buttons -->
-    <div class="mt-12 flex flex-wrap gap-4">
-      {
-        isFutureEvent && entry.data.registrationLink && (
-          <Button
-            href={entry.data.registrationLink}
-            target="_blank"
-            variant="primary"
-          >
-            Registro al evento
-          </Button>
-        )
-      }
-      
-      <Button href="/events" variant="outline">
-        Volver a Todos los Eventos
-      </Button>
-
-      <Button href="https://api.whatsapp.com/message/3KXK5UW2PPXVF1?autoload=1&app_absent=0" variant="outline">
-        ¿Preguntas? Contáctanos
-      </Button>
-    </div>
-  </PostLayout>
+  </div>
 </BaseLayout>

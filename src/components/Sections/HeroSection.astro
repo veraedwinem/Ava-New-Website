@@ -1,40 +1,73 @@
----
-import Button from "../UI/Button.astro";
-
-export interface Props {
-  title?: string;
-  subtitle?: string;
-  backgroundImage?: string;
-  ctaText?: string;
-  ctaLink?: string;
-}
-
-const {
-  title = "Bienvenido a Alianza Vida Abundante",
-  subtitle = "Ministros sanos, iglesias sanas.<br/>Iglesias sanas, comunidades sanas.",
-  backgroundImage = "/uploads/church-default.webp",
-  ctaText = "YouTube",
-  ctaLink = "https://www.youtube.com/channel/UCAondjOaylh84ktFbKsGw2g?sub_confirmation=1",
-} = Astro.props;
----
-
+<!-- Pendiente Sergio: entregar video del hero. Mantener la fotografía hasta aprobar el video; usar muted, playsinline y respetar prefers-reduced-motion. -->
 <section
-  class="relative min-h-[70vh] flex items-center bg-cover pt-30"
-  style={`background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${backgroundImage}); background-position: center 20%;`}
+  class="home-editorial relative isolate flex min-h-[90svh] bg-primary-600 text-white motion-reduce:transition-none motion-reduce:[&_*]:transition-none [&_a:focus-visible]:outline [&_a:focus-visible]:outline-[3px] [&_a:focus-visible]:outline-white [&_a:focus-visible]:outline-offset-[6px]"
+  aria-labelledby="home-heading"
 >
-  <div class="container">
-    <div class="max-w-3xl text-white">
-      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">{title}</h1>
-      <p class="text-xl md:text-2xl mb-8" set:html={subtitle}></p>
-
-      <div class="flex flex-wrap gap-4">
-        <Button href={ctaLink} target="_blank" variant="primary" size="lg">
-          {ctaText}
-        </Button>
-        <Button href="/events" target="_self" variant="primary" size="lg">
-          Ver eventos próximos
-        </Button>
+  <div class="home-editorial-main grid flex-1 items-center min-w-0">
+    <div class="home-editorial-copy relative z-[2] w-full max-w-[1440px] m-auto px-6 py-16 md:p-[clamp(40px,7vw,112px)]">
+      <p class="editorial-eyebrow uppercase tracking-[.16em] font-bold text-white mb-6 max-w-[260px] text-[.65rem] leading-[1.7] md:max-w-none md:text-xs">
+        Alianza Vida Abundante · Pastores e iglesias
+      </p>
+      <h1
+        id="home-heading"
+        class="max-w-[850px] m-0 text-[clamp(2.7rem,10.5vw,4rem)] md:text-[clamp(3rem,6.5vw,4.5rem)] leading-[1.04] tracking-[-.05em] text-inherit text-balance"
+      >
+        Alianza de Pastores - Bienvenido a Alianza Vida Abundante
+      </h1>
+      <p class="home-intro block mt-7 text-white text-[clamp(1rem,1.6vw,1.4rem)] leading-[1.6]">
+        Ministros sanos, iglesias sanas.
+        <br />
+        Iglesias sanas, comunidades sanas.
+      </p>
+      <div class="editorial-actions flex flex-wrap gap-3 mt-7 md:mt-9">
+        <a
+          href="/im-new"
+          class="editorial-button editorial-button--light inline-flex justify-center items-center min-h-12 border border-white/70 rounded-none px-6 py-3.5 font-semibold bg-transparent text-white no-underline transition-colors duration-200 hover:bg-white hover:text-primary-600"
+        >
+          Encuentra tu lugar en AVA
+        </a>
+        <a href="/about-us" class="home-text-link hidden">
+          Conoce la alianza
+        </a>
+      </div>
+      <div class="home-manifesto hidden">
+        <span>Un llamado compartido</span>
+        <p>
+          Ministros sanos. Iglesias sanas.
+          <br />
+          Comunidades sanas.
+        </p>
       </div>
     </div>
+    <figure class="home-editorial-image absolute inset-0 z-0 m-0 overflow-hidden after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:bg-[linear-gradient(90deg,rgba(5,15,32,.82),rgba(5,15,32,.5))] md:after:bg-[linear-gradient(90deg,rgba(5,15,32,.85)_0%,rgba(5,15,32,.64)_45%,rgba(5,15,32,.2)_100%)]">
+      <img
+        class="w-full h-full object-cover object-[62%_center] md:object-[65%_center]"
+        src="/uploads/church-default.webp"
+        alt="Pastores compartiendo un encuentro de Alianza Vida Abundante"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption class="hidden">
+        <span>La fuerza de caminar juntos.</span>
+        <span>Formación · Comunión · Acompañamiento</span>
+      </figcaption>
+    </figure>
   </div>
+  <nav class="home-pathways hidden" aria-label="Encuentra tu próximo paso">
+    <a href="/staff">
+      <span>Acompañamiento</span>
+      <strong>Un espacio para ser escuchado.</strong>
+      <span class="home-pathway-link">Conoce la mentoría</span>
+    </a>
+    <a href="/events">
+      <span>Comunidad</span>
+      <strong>Encuentros que renuevan el llamado.</strong>
+      <span class="home-pathway-link">Explora los eventos</span>
+    </a>
+    <a href="/blog">
+      <span>Formación</span>
+      <strong>Recursos para seguir creciendo.</strong>
+      <span class="home-pathway-link">Visita la biblioteca</span>
+    </a>
+  </nav>
 </section>

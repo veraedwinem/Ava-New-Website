@@ -13,7 +13,11 @@ export function formatDate(date, formatStr = "d 'de' MMMM 'del' yyyy") {
   // If date is a string, parse it
   const dateObj = typeof date === "string" ? parseISO(date) : date;
   
-  return format(dateObj, formatStr, { locale: es });
+  // Content calendar dates must not shift to the previous day in Mexico.
+  const calendarDate = typeof date === "string"
+    ? dateObj
+    : new Date(dateObj.getUTCFullYear(), dateObj.getUTCMonth(), dateObj.getUTCDate());
+  return format(calendarDate, formatStr, { locale: es });
 }
 
 /**

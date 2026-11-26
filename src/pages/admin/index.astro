@@ -1,0 +1,61 @@
+---
+import '../../assets/styles/global.css';
+import { getCollection } from 'astro:content';
+import { ADMIN_EMAIL, isAdmin } from '../../lib/adminAuth';
+import { supabaseAdmin } from '../../lib/supabaseAdmin';
+import { invitationLink } from '../../lib/events';
+import { formatDate } from '../../utils/dateUtils';
+
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+const authorized = await isAdmin(Astro.cookies);
+const events = authorized ? (await getCollection('events')).filter(e => !e.data.draft).sort((a,b) => b.data.date.getTime() - a.data.date.getTime()) : [];
+const selected = Astro.url.searchParams.get('event') ?? '';
+const page = Math.max(1, Math.min(100000, Number.parseInt(Astro.url.searchParams.get('page') ?? '1', 10) || 1));
+let records: any[] = [];
+let total = 0;
+let failed = false;
+if (authorized) {
+  let query = supabaseAdmin.from('event_registrations').select('*', { count: 'exact' }).order('created_at', { ascending: false }).order('id').range((page-1)*50, page*50-1);
+  if (selected) query = query.eq('event_slug', selected);
+  try {
+    const { data, error, count } = await query;
+    failed = !!error; records = data ?? []; total = count ?? 0;
+  } catch { failed = true; }
+}
+const pageUrl = (n: number) => `/admin?${new URLSearchParams({event: selected, page: String(n)})}`;
+---
+<!doctype html>
+<html class="motion-reduce:!scroll-auto" lang="es">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex,nofollow" /><title>Registros de eventos | AVA</title></head>
+  <body class="bg-gray-50 text-gray-900 min-h-screen">
+    <main class="max-w-7xl mx-auto px-4 py-10">
+      <a href="/" class="text-primary-700 underline">Volver al sitio</a>
+      <header class="flex flex-wrap items-center justify-between gap-4 my-8"><div><p class="text-primary-700 font-semibold">Alianza Vida Abundante</p><h1 class="text-3xl font-bold">Registros de eventos</h1></div>{authorized && <form method="POST" action="/api/admin/logout"><button class="border border-gray-400 rounded px-4 py-3">Cerrar sesión</button></form>}</header>
+      {!authorized ? (
+        <form method="POST" action="/api/admin/login" class="max-w-md bg-white border rounded-xl p-6 grid gap-5">
+          <h2 class="text-xl font-bold">Acceso administrativo</h2>
+          <p>Ingresa con la cuenta autorizada de AVA.</p>
+          {Astro.url.searchParams.has('error') && <p role="alert" class="text-red-700">No pudimos iniciar sesión. Revisa tus credenciales e intenta nuevamente.</p>}
+          <label>Correo<input class="block w-full border border-gray-400 rounded p-3 mt-1" type="email" name="email" value={ADMIN_EMAIL} autocomplete="username" required /></label>
+          <label>Contraseña<input class="block w-full border border-gray-400 rounded p-3 mt-1" type="password" name="password" autocomplete="current-password" maxlength="256" required /></label>
+          <button class="bg-primary-600 text-white rounded px-5 py-3 font-semibold">Entrar</button>
+        </form>
+      ) : (
+        <>
+          <form method="GET" class="flex flex-wrap gap-3 items-end mb-6"><label class="flex-1 min-w-0">Evento<select name="event" class="block w-full border border-gray-400 rounded p-3 mt-1"><option value="">Todos los eventos</option>{events.map(e => <option value={e.slug} selected={e.slug === selected}>{e.data.title}</option>)}</select></label><button class="bg-primary-600 text-white px-5 py-3 rounded">Filtrar</button></form>
+          <a href="/admin/mentorias" class="inline-block underline py-3 mb-4">Ver solicitudes de mentoría</a>
+          <p class="mb-4">{total} registros. “Abrir invitación” prepara el mensaje en WhatsApp; tú confirmas el envío allí.</p>
+          {failed ? <p role="alert" class="rounded border border-red-300 bg-white p-6 text-red-700">No pudimos cargar los registros. Comprueba la conexión y la configuración de la base de datos.</p> : records.length === 0 ? <p class="bg-white border rounded p-8">Todavía no hay registros para esta selección.</p> : (
+            <div class="overflow-x-auto bg-white border rounded-xl"><table class="w-full text-left"><caption class="sr-only">Personas registradas en los eventos</caption><thead class="bg-gray-100"><tr>{['Participante', 'Evento', 'Iglesia', 'Registro', 'Invitación'].map(title => <th scope="col" class="p-4">{title}</th>)}</tr></thead><tbody>{records.map(record => {
+              const event = events.find(e => e.slug === record.event_slug);
+              const link = event ? invitationLink(record, { ...event.data, date: formatDate(event.data.date), slug: event.slug }) : null;
+              return <tr class="border-t"><td class="p-4"><strong>{record.name}</strong><p class="break-all">{record.email}</p><p>{record.phone}</p></td><td class="p-4">{event?.data.title ?? record.event_slug}</td><td class="p-4">{record.church}</td><td class="p-4">{new Date(record.created_at).toLocaleString('es-MX', { timeZone: 'America/Mexico_City' })}</td><td class="p-4">{link ? <a href={link} target="_blank" rel="noopener noreferrer" class="inline-block rounded bg-primary-600 text-white px-4 py-3" aria-label={`Abrir invitación para ${record.name}`}>Abrir invitación</a> : 'Evento no disponible'}</td></tr>;
+            })}</tbody></table></div>
+          )}
+          <nav aria-label="Páginas de registros" class="flex gap-6 items-center mt-6">{page > 1 && <a class="underline py-3" href={pageUrl(page-1)}>Anterior</a>}<span>Página {page}</span>{page*50 < total && <a class="underline py-3" href={pageUrl(page+1)}>Siguiente</a>}</nav>
+        </>
+      )}
+    </main>
+  </body>
+</html>

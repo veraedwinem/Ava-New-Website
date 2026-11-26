@@ -2,72 +2,29 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../components/Sections/HeroSection.astro";
 import EventList from "../components/Sections/EventList.astro";
-import SermonList from "../components/Sections/SermonList.astro";
+import { latestVideos, PLAYLISTS } from "../lib/youtube";
+const videos = await latestVideos();
+import VideoSlider from "../components/Sections/VideoSlider.astro";
 import Button from "../components/UI/Button.astro";
 ---
 
 <BaseLayout transition:name="nav-trans">
-  <HeroSection 
-    title="Alianza de Pastores - Bienvenido a Alianza Vida Abundante"
-    subtitle="Ministros sanos, iglesias sanas.</br>Iglesias sanas, comunidades sanas."
-    backgroundImage="/uploads/church-default.webp"
-    ctaText="Suscríbete a nuestro canal"
-    ctaLink="https://www.youtube.com/channel/UCAondjOaylh84ktFbKsGw2g?sub_confirmation=1"
-  />
+  <HeroSection />
 
-  <!-- Service Times -->
-  <section class="py-16 bg-white">
-    <div class="container">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">Contenido para el crecimiento</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
-            <h3 class="text-xl font-bold mb-3">Masterclass</h3>
-            <p class="text-gray-600 mb-4">
-              Sesiones intensivas y prácticas enfocadas en liderazgo bíblico, 
-              diseñadas para equipar a ministros y líderes cristianos con herramientas aplicables dentro y fuera del ministerio. 
-              Abordamos temas actuales desde una perspectiva bíblica y estratégica.
-            </p>
-            <div class="flex justify-center">
-              <iframe 
-                src="https://www.youtube.com/embed/videoseries?list=PLxnZIeiBlkVjq_92c_W4sUo58nPgd8mFg" 
-                class="w-full max-w-2xl h-64 rounded-lg shadow-md" 
-                title="Masterclass 2025"
-                allowfullscreen>
-              </iframe>
-            </div>
-          </div>
-          
-          <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
-            <h3 class="text-xl font-bold mb-3">Formación pastoral</h3>
-            <p class="text-gray-600 mb-4">
-              Proceso de capacitación continua que busca fortalecer el llamado pastoral mediante enseñanza bíblica sólida, 
-              desarrollo de carácter ministerial y acompañamiento. A través de este proceso, forma también una comunidad ministerial comprometida, 
-              y camina unida hacia la edificación de iglesias.
-            </p>
-
-            <div class="flex justify-center">
-              <iframe 
-                src="https://www.youtube.com/embed/videoseries?list=PLxnZIeiBlkVj3jY2k6p1BnhXk1tJkt80v" 
-                class="w-full max-w-2xl h-64 rounded-lg shadow-md" 
-                title="Formación pastoral 2025"
-                allowfullscreen>
-              </iframe>
-            </div>
-          </div>
-        </div>
-
-        <Button 
-          target="_blank" 
-          href="https://api.whatsapp.com/message/3KXK5UW2PPXVF1?autoload=1&app_absent=0" 
-          variant="outline">
-          Quiero ser parte
-        </Button>
+  <section class="bg-white py-16 md:py-24" aria-labelledby="home-videos-heading">
+    <div class="mx-auto w-full max-w-[1600px] px-5 md:px-10 lg:px-16">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div><p class="mb-4 text-xs font-semibold uppercase tracking-[.18em] text-blue-900">Aprende a tu ritmo</p><h2 id="home-videos-heading" class="max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">Contenido para el crecimiento</h2></div>
+        <p class="max-w-sm leading-relaxed text-slate-600">Conversaciones y enseñanzas para fortalecer tu llamado. Explora las cinco publicaciones más recientes de cada serie.</p>
       </div>
+      <div class="space-y-16 md:space-y-20">
+        <VideoSlider id="masterclass" title="Masterclass" description="Sesiones intensivas y prácticas de liderazgo bíblico, con herramientas para tu ministerio." videos={videos.masterclass} playlist={PLAYLISTS.masterclass} />
+        <VideoSlider id="formacion" title="Formación pastoral" description="Enseñanza bíblica y acompañamiento para cultivar un ministerio saludable y caminar en comunidad." videos={videos.pastoral} playlist={PLAYLISTS.pastoral} />
+      </div>
+      <div class="mt-12 border-t border-slate-200 pt-8"><Button target="_blank" href="https://api.whatsapp.com/message/3KXK5UW2PPXVF1?autoload=1&app_absent=0" variant="outline">Quiero ser parte</Button></div>
     </div>
   </section>
-  
+
   <!-- About Section -->
   <section class="py-16 bg-gray-50">
     <div class="container">
@@ -90,7 +47,7 @@ import Button from "../components/UI/Button.astro";
           </p>
           
           <Button href="/about-us">
-            Misión y Visión
+            Conocer más de AVA
           </Button>
         </div>
       </div>
@@ -121,9 +78,8 @@ import Button from "../components/UI/Button.astro";
           <Button 
             href="https://form.jotform.com/250555689500865"
             target="_blank"
-            variant="outline" 
-            size="lg" 
-            class="bg-white/10 text-white border-white hover:bg-white hover:text-gray-900 backdrop-blur-sm">
+            variant="inverse"
+            size="lg">
             Quiero ser miembro
           </Button>
         </div>
