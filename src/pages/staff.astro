@@ -1,22 +1,121 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Editorial/Hero.astro';
-import MentorshipForm from '../components/Forms/MentorshipForm.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Editorial/Hero.astro";
+import MentorshipForm from "../components/Forms/MentorshipForm.astro";
 const principles = [
- ['Un corazón enseñable','Abrirnos al consejo, la corrección y la experiencia de quienes caminan delante en la fe.'],
- ['Relaciones de confianza','Vivir con transparencia, honestidad y vulnerabilidad ante nuestra cobertura espiritual.'],
- ['Humildad para servir','Honrar a las autoridades espirituales, a la congregación y a cada persona que acompañamos.'],
- ['Un liderazgo sano','Fortalecer el carácter y el compromiso con el llamado de Dios, con frutos que glorifiquen a Cristo.'],
+  [
+    "Un corazón enseñable",
+    "Abrirnos al consejo, la corrección y la experiencia de quienes caminan delante en la fe.",
+  ],
+  [
+    "Relaciones de confianza",
+    "Vivir con transparencia, honestidad y vulnerabilidad ante nuestra cobertura espiritual.",
+  ],
+  [
+    "Humildad para servir",
+    "Honrar a las autoridades espirituales, a la congregación y a cada persona que acompañamos.",
+  ],
+  [
+    "Un liderazgo sano",
+    "Fortalecer el carácter y el compromiso con el llamado de Dios, con frutos que glorifiquen a Cristo.",
+  ],
 ];
 ---
-<BaseLayout title="Mentoría - Alianza Vida Abundante" description="Un espacio de acompañamiento para pastores y líderes. Crece en carácter, rendición de cuentas y liderazgo junto a la comunidad de AVA.">
+
+<BaseLayout
+  title="Mentoría - Alianza Vida Abundante"
+  description="Un espacio de acompañamiento para pastores y líderes. Crece en carácter, rendición de cuentas y liderazgo junto a la comunidad de AVA."
+>
   <div class="editorial-page bg-white text-primary-600 [&_:is(a,summary,button):focus-visible]:outline [&_:is(a,summary,button):focus-visible]:outline-[3px] [&_:is(a,summary,button):focus-visible]:outline-[#5982d8] [&_:is(a,summary,button):focus-visible]:outline-offset-[3px] motion-reduce:[&_*]:scroll-auto motion-reduce:[&_*]:transition-none motion-reduce:scroll-auto motion-reduce:transition-none [&_section[id]]:scroll-mt-[140px]">
-    <Hero eyebrow="Mentoría · Caminamos contigo" title="El ministerio se fortalece en compañía." description="Un espacio para abrir el corazón, encontrar consejo y crecer en tu llamado. Acompañamos a pastores y líderes a construir un ministerio sano desde adentro." image={{url:'/uploads/mentoring.jpg',alt:'Acompañamiento y mentoría en AVA'}} href="/" backLabel="Alianza Vida Abundante">
-      <div class="editorial-actions flex flex-wrap gap-3 mt-7"><a class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--light bg-white border-white text-primary-600 [&:hover]:bg-[#e1e7f0]" href="#solicitud">Quisiera tener un mentor</a><a class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--outline bg-transparent text-inherit border-current [&:hover]:bg-[#e9edf2] [&:hover]:text-primary-600" href="#principios">Conoce el enfoque</a></div>
+    <Hero
+      eyebrow="Mentoría · Caminamos contigo"
+      title="El ministerio se fortalece en compañía."
+      description="Un espacio para abrir el corazón, encontrar consejo y crecer en tu llamado. Acompañamos a pastores y líderes a construir un ministerio sano desde adentro."
+      image={{
+        url: "/uploads/mentoring.jpg",
+        alt: "Acompañamiento y mentoría en AVA",
+      }}
+      href="/"
+      backLabel="Alianza Vida Abundante"
+    >
+      <div class="editorial-actions flex flex-wrap gap-3 mt-7">
+        <a
+          class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--light bg-white border-white text-primary-600 [&:hover]:bg-[#e1e7f0]"
+          href="#solicitud"
+        >
+          Quisiera tener un mentor
+        </a>
+        <a
+          class="editorial-button inline-flex justify-center items-center min-h-[48px] border rounded-[4px] py-3 px-6 font-semibold no-underline transition-[background] duration-200 editorial-button--outline bg-transparent text-inherit border-current [&:hover]:bg-[#e9edf2] [&:hover]:text-primary-600"
+          href="#principios"
+        >
+          Conoce el enfoque
+        </a>
+      </div>
     </Hero>
     <div class="editorial-shell w-[min(1440px,_calc(100%_-_64px))] mx-auto max-[1024px]:w-[calc(100%_-_40px)] max-[768px]:w-[calc(100%_-_32px)]">
-      <section id="principios" class="mentoring-intro grid grid-cols-[1fr_1.5fr] gap-16 py-16 max-[1024px]:gap-8 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:py-9"><div><p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">Nuestro punto de partida</p><h2 class="text-3xl tracking-tight">Rendir cuentas.<br />Crecer con propósito.</h2><p class="mt-6 leading-relaxed text-gray-600">La rendición de cuentas es una práctica espiritual que refleja integridad, humildad y compromiso con el llamado de Dios. Es el principio esencial de nuestra mentoría.</p></div><div class="mentoring-principles grid grid-cols-[1fr_1fr] gap-6 [&_h3]:text-[1.15rem] [&_h3]:mb-2.5 [&_p]:text-[#526074] [&_p]:leading-[1.65]">{principles.map(([title,description])=><div><h3>{title}</h3><p>{description}</p></div>)}</div></section>
-      <section id="solicitud" class="mentoring-request scroll-mt-[140px] grid grid-cols-[minmax(0,_.8fr)_minmax(0,_1.2fr)] gap-16 py-16 border-t border-t-[#dce2ea] items-start max-[1024px]:gap-8 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:py-9"><div class="mentoring-note sticky top-[140px] [&_h2]:text-[clamp(2rem,3vw,3.5rem)] [&_h2]:tracking-[-.04em] [&_h2]:leading-[1.12] [&_p]:text-[#526074] [&_p]:my-5 [&_p]:leading-[1.7] [&_img]:w-full [&_img]:aspect-[4/3] [&_img]:object-cover [&_img]:rounded-[4px] [&_img]:mt-7 max-[768px]:static max-[768px]:max-h-[none] max-[768px]:[&_img]:hidden"><p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">Da el siguiente paso</p><h2>Cuéntanos dónde estás.<br />Caminemos desde ahí.</h2><p>Completa la solicitud para que nuestro equipo conozca tu contexto y tus objetivos. Revisaremos tu información y nos pondremos en contacto contigo.</p><p>No necesitas tener todas las respuestas. Este es un primer acercamiento para conocernos.</p><img src="/uploads/hero-bg.jpg" alt="Comunidad de Alianza Vida Abundante" loading="lazy" /></div><div class="editorial-panel p-[clamp(24px,_3vw,_40px)] border border-[#dce2ea] bg-[#f5f7fa] rounded-[8px] scroll-mt-[140px] min-w-0 [&_h2]:text-[1.75rem] [&_h2]:tracking-[-.035em] [&_h2]:mb-3 [&_>_p]:text-[#526074] [&_>_p]:leading-[1.6] [&_>_p]:mb-6 max-[768px]:p-5"><h2>Solicitud de mentoría</h2><p>Tres pasos para empezar la conversación.</p><MentorshipForm /></div></section>
+      <section
+        id="principios"
+        class="mentoring-intro grid grid-cols-[1fr_1.5fr] gap-16 py-16 max-[1024px]:gap-8 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:py-9"
+      >
+        <div>
+          <p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">
+            Nuestro punto de partida
+          </p>
+          <h2 class="text-3xl tracking-tight">
+            Rendir cuentas.
+            <br />
+            Crecer con propósito.
+          </h2>
+          <p class="mt-6 leading-relaxed text-gray-600">
+            La rendición de cuentas es una práctica espiritual que refleja
+            integridad, humildad y compromiso con el llamado de Dios. Es el
+            principio esencial de nuestra mentoría.
+          </p>
+        </div>
+        <div class="mentoring-principles grid grid-cols-[1fr_1fr] gap-6 [&_h3]:text-[1.15rem] [&_h3]:mb-2.5 [&_p]:text-[#526074] [&_p]:leading-[1.65]">
+          {principles.map(([title, description]) => (
+            <div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section
+        id="solicitud"
+        class="mentoring-request scroll-mt-[140px] grid grid-cols-[minmax(0,_.8fr)_minmax(0,_1.2fr)] gap-16 py-16 border-t border-t-[#dce2ea] items-start max-[1024px]:gap-8 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:py-9"
+      >
+        <div class="mentoring-note sticky top-[140px] [&_h2]:text-[clamp(2rem,3vw,3.5rem)] [&_h2]:tracking-[-.04em] [&_h2]:leading-[1.12] [&_p]:text-[#526074] [&_p]:my-5 [&_p]:leading-[1.7] [&_img]:w-full [&_img]:aspect-[4/3] [&_img]:object-cover [&_img]:rounded-[4px] [&_img]:mt-7 max-[768px]:static max-[768px]:max-h-[none] max-[768px]:[&_img]:hidden">
+          <p class="editorial-eyebrow uppercase tracking-[.16em] text-[.8rem] font-bold mb-5">
+            Da el siguiente paso
+          </p>
+          <h2>
+            Cuéntanos dónde estás.
+            <br />
+            Caminemos desde ahí.
+          </h2>
+          <p>
+            Completa la solicitud para que nuestro equipo conozca tu contexto y
+            tus objetivos. Revisaremos tu información y nos pondremos en
+            contacto contigo.
+          </p>
+          <p>
+            No necesitas tener todas las respuestas. Este es un primer
+            acercamiento para conocernos.
+          </p>
+          <img
+            src="/uploads/hero-bg.jpg"
+            alt="Comunidad de Alianza Vida Abundante"
+            loading="lazy"
+          />
+        </div>
+        <div class="editorial-panel p-[clamp(24px,_3vw,_40px)] border border-[#dce2ea] bg-[#f5f7fa] rounded-[8px] scroll-mt-[140px] min-w-0 [&_h2]:text-[1.75rem] [&_h2]:tracking-[-.035em] [&_h2]:mb-3 [&_>_p]:text-[#526074] [&_>_p]:leading-[1.6] [&_>_p]:mb-6 max-[768px]:p-5">
+          <h2>Solicitud de mentoría</h2>
+          <p>Tres pasos para empezar la conversación.</p>
+          <MentorshipForm />
+        </div>
+      </section>
     </div>
   </div>
 </BaseLayout>
