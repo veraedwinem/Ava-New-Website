@@ -11,6 +11,14 @@ import react from '@astrojs/react';
 export default defineConfig({
   output: 'server',
   adapter: vercel(),
+  // Reconstruct the public URL behind Vercel without trusting arbitrary hosts.
+  security: {
+    checkOrigin: true,
+    allowedDomains: [
+      { protocol: 'https', hostname: 'alianzava.com' },
+      { protocol: 'https', hostname: 'www.alianzava.com' },
+    ],
+  },
   vite: {
     resolve: {
       alias: {
